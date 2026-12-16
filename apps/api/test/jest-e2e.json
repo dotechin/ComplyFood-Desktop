@@ -1,0 +1,10 @@
+{
+  "moduleFileExtensions": ["ts", "js", "json"],
+  "moduleNameMapper": {
+    "^@complyfood/shared$": "<rootDir>/../../../packages/shared/src/index.ts"
+  },
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": { "^.+\\.(t|j)s$": "ts-jest" }
+}
