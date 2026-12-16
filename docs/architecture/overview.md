@@ -3,7 +3,7 @@
 ## English
 
 ### System overview
-ComplyFood is a web-based HACCP compliance automation platform. The system follows a client-server architecture with a clear separation between the frontend application, the backend API, and the data layer. It is designed to be cloud-hosted, containerised, and horizontally scalable.
+ComplyFood is a web-based HACCP compliance automation platform. The system follows a client-server architecture with a clear separation between the frontend application, the backend API, and the data layer. It runs on one PC with a local PostgreSQL database and a local document folder. It works offline.
 
 ---
 
@@ -24,7 +24,7 @@ ComplyFood is a web-based HACCP compliance automation platform. The system follo
 └───────────┬────────────────────────────┬────────────┘
             │                            │
 ┌───────────▼──────────┐   ┌─────────────▼───────────┐
-│     PostgreSQL DB     │   │  File Storage (S3-compat)│
+│    PostgreSQL DB      │   │  Local Document Folder   │
 └──────────────────────┘   └─────────────────────────┘
 ```
 
@@ -51,13 +51,13 @@ ComplyFood is a web-based HACCP compliance automation platform. The system follo
 - All write operations generate an `audit_event` record
 
 #### File storage
-- Current implementation stores uploaded files in S3-compatible object storage
-- Local development is expected to use a MinIO-compatible endpoint
+- Uploaded files are stored in a local document folder (`~/.local/share/complyfood/documents` on Linux)
+- S3-compatible object storage is also supported when configured
 - File references are stored in the database and downloaded through the API layer
 
 #### Reporting service
 - Current implementation provides filtered summaries, incident and override breakdowns, CSV export, and a simple server-generated PDF
-- Production reporting can later move to a richer PDF generation strategy if needed
+- Reporting can later move to a richer PDF generation strategy if needed
 - Triggered on-demand or via scheduled jobs
 
 ---
@@ -69,7 +69,7 @@ ComplyFood is a web-based HACCP compliance automation platform. The system follo
 | API style | REST (v1) | Simple, widely understood, easy to test |
 | Auth | JWT + RBAC | Stateless, role-controlled, standard |
 | DB | PostgreSQL | Relational integrity, JSONB flexibility, strong ecosystem |
-| Containerisation | Docker / Docker Compose | Reproducible environments, easy deployment |
+| Containerisation | Docker / Docker Compose | Reproducible local PostgreSQL database |
 | PDF reports | Server-side generation | Consistent formatting, no client-side dependency |
 | Override tracking | Immutable audit log | Compliance requirement — records must not be deleted |
 
@@ -80,27 +80,27 @@ ComplyFood is a web-based HACCP compliance automation platform. The system follo
 - RBAC enforced at the API layer on every route
 - Organization-scoped queries are enforced on user, audit, and organization management flows
 - Override records and audit events are append-only; no delete endpoint exposed
-- File uploads should be size-limited and virus-scanned before production rollout
-- HTTPS enforced in production
+- File uploads should be size-limited and virus-scanned before wider use
+- The local web app listens on localhost only
 - Secrets managed via environment variables; no credentials in source code
 
 ---
 
-### Deployment topology (target)
+### Local setup
 ```
-Internet → Load Balancer → [Web container] → [API container] → [PostgreSQL]
-                                                             → [S3 Storage]
+Browser → Web app (127.0.0.1:3000) → API (127.0.0.1:4000) → Local PostgreSQL (127.0.0.1:5432)
+                                                             → Local document folder
 ```
-- Containerised with Docker
-- Orchestrated with Docker Compose (dev) or Kubernetes (production)
-- Database backups automated daily
-- Logs shipped to centralised logging (e.g. CloudWatch, Loki)
+- Started with `./start-complyfood.sh`
+- Local PostgreSQL in Docker (or your own PostgreSQL server)
+- Logs are in `~/.local/share/complyfood/logs`
+- Encrypted online backup and restore are the next planned step
 
 ---
 
 ### Repository structure
 ```
-ComplyFood/
+ComplyFood-Desktop/
 ├─ apps/
 │  ├─ web/              # Next.js frontend
 │  └─ api/              # Backend API (NestJS or FastAPI)
@@ -110,9 +110,10 @@ ComplyFood/
 │  └─ config/           # Shared ESLint, Prettier, tsconfig
 ├─ docs/
 │  ├─ product/          # Product specs (MVP scope, vision, plan)
-│  └─ architecture/     # Technical architecture docs
-├─ infra/               # Docker, Kubernetes, Terraform configs
-├─ scripts/             # Dev and deployment utility scripts
+│  ├─ architecture/     # Technical architecture docs
+│  └─ operations/       # User guide and operating notes
+├─ infra/               # Local database configuration
+├─ scripts/             # Local setup and database scripts
 ├─ tests/               # Integration and end-to-end tests
 └─ README.md
 ```

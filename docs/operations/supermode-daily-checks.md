@@ -24,9 +24,9 @@ Browser-local readings remain on their original browser. An administrator review
 
 Demo records are available only in the clearly labeled **Demo data** view for the signed-in organization. Operational log queries, dashboard counts, compliance summaries, and CSV/PDF exports do not include them. **Clear Sample Data** removes records explicitly classified as demo; historical records and records explicitly classified as real are protected. Ambiguous unreviewed records are retained unless they carry an explicit legacy sample marker.
 
-## Deployment and recovery
+## Backup and recovery
 
-Back up PostgreSQL before applying the Supermode daily-check migration, using the normal deployment migration process. Confirm the API starts after migration and that an administrator can save a schedule, then verify the last-run status and a pending check in the UI. Keep database backups and include the API/database availability and time-zone configuration in operational monitoring.
+Back up PostgreSQL before applying the Supermode daily-check migration. Confirm the API starts after migration and that an administrator can save a schedule, then verify the last-run status and a pending check in the UI. Keep database backups and include the API/database availability and time-zone configuration in operational monitoring.
 
 After an API restart, the scheduler uses the persisted last-run local date to catch up missed daily or weekly occurrences. Unique schedule keys make reruns safe; do not delete pending checks or manually advance the last-run date to recover. If database connectivity fails, inspect API logs and the schedule's **Last scheduler error** after connectivity returns. A database restore should restore both schedule state and log entries from the same backup point.
 

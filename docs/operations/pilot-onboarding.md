@@ -38,5 +38,5 @@ Prepare the first beta businesses in the MVP target segment: independent Italian
 - Performance issues on dashboard, exports, or document transfer
 
 ## Go / no-go for wider beta
-- Go when staging validation passes, pilot users complete daily workflows unaided, and report outputs are inspection-ready
+- Go when pilot users complete daily workflows unaided and report outputs are inspection-ready
 - No-go when auth, authorization, reporting, storage, or performance issues block normal daily use

@@ -11,7 +11,7 @@ Measure the highest-risk user flows before pilot rollout and record whether the 
 5. Document download
 
 ## Test conditions
-- Use the staging environment, not local development
+- Use the PC where ComplyFood runs with the normal local setup
 - Use one pilot-like organization with realistic daily activity
 - Run each check at least three times and record the slowest result
 - Repeat once with admin access and once with staff access where applicable

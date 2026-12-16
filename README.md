@@ -95,7 +95,7 @@ tests/       Integration and end-to-end test documentation
 
 ## Project Status
 
-ComplyFood is a working MVP foundation. Core workflows include authentication, organization setup, daily logs, checklists, overrides, reports, documents, reminders, automation, and HACCP manual workflows. Release readiness still depends on completing staging validation, performance evidence, and beta onboarding.
+ComplyFood is a working MVP foundation. Core workflows include authentication, organization setup, daily logs, checklists, overrides, reports, documents, reminders, automation, and HACCP manual workflows. The app runs on one PC with a local database and a local document folder.
 
 ## PDF and Documents
 

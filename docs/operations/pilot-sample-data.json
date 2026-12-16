@@ -7,18 +7,18 @@
       "organizationAddress": "Via Roma 12, Florence",
       "admin": {
         "email": "owner+aurora@example.com",
-        "temporaryPassword": "<set-in-staging>"
+        "temporaryPassword": "<set-a-temporary-password>"
       },
       "users": [
         {
           "email": "chef+aurora@example.com",
           "role": "staff",
-          "temporaryPassword": "<set-in-staging>"
+          "temporaryPassword": "<set-a-temporary-password>"
         },
         {
           "email": "service+aurora@example.com",
           "role": "staff",
-          "temporaryPassword": "<set-in-staging>"
+          "temporaryPassword": "<set-a-temporary-password>"
         }
       ],
       "location": {
@@ -68,18 +68,18 @@
       "organizationAddress": "Piazza del Mercato 4, Bologna",
       "admin": {
         "email": "owner+mercato@example.com",
-        "temporaryPassword": "<set-in-staging>"
+        "temporaryPassword": "<set-a-temporary-password>"
       },
       "users": [
         {
           "email": "prep+mercato@example.com",
           "role": "staff",
-          "temporaryPassword": "<set-in-staging>"
+          "temporaryPassword": "<set-a-temporary-password>"
         },
         {
           "email": "closing+mercato@example.com",
           "role": "staff",
-          "temporaryPassword": "<set-in-staging>"
+          "temporaryPassword": "<set-a-temporary-password>"
         }
       ],
       "location": {

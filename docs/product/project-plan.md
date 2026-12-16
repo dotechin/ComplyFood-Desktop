@@ -65,7 +65,7 @@ ComplyFood/
 │  ├─ product/          # Product specs: MVP scope, vision, this plan
 │  └─ architecture/     # Technical architecture documentation
 ├─ infra/               # Docker, Kubernetes, Terraform configurations
-├─ scripts/             # Utility scripts for development and deployment
+├─ scripts/             # Utility scripts for local setup and databases
 ├─ tests/               # Integration and end-to-end test suites
 └─ README.md
 ```
@@ -139,8 +139,8 @@ The repository is no longer at the concept-only stage. The monorepo, NestJS API,
 ### Evidence-based RAG summary
 
 - **Green** — Core product foundation is implemented in-repo: monorepo/workspace, auth/bootstrap, organization and user setup, logs, checklists, overrides, automation, dashboard, reports, documents, manual flows, and CI.
-- **Amber** — Automated proof is stronger than before because backend unit, integration, and API end-to-end smoke coverage now exist, but release readiness is still only partially demonstrated without staging and performance evidence.
-- **Red** — There is still no recorded in-repo evidence of successful live staging validation, performance measurements, or completed pilot onboarding results.
+- **Amber** — Automated proof is stronger than before because backend unit, integration, and API end-to-end smoke coverage now exist, but release readiness is still only partially demonstrated without performance evidence.
+- **Red** — There is still no recorded in-repo evidence of performance measurements or completed pilot onboarding results.
 
 ### Current status summary
 
@@ -152,10 +152,10 @@ The repository is no longer at the concept-only stage. The monorepo, NestJS API,
 | Core schema and modules | In place | Organizations, users, logs, overrides, documents, audit, reports, automation |
 | CI/CD | Implemented | GitHub Actions runs lint, build, and tests |
 | Automated regression coverage | Implemented foundation | Backend unit tests, pg-mem-backed integration tests, and API end-to-end smoke tests now cover the core admin/staff flows |
-| Password recovery | Implemented foundation | Request and confirm reset flows exist; production delivery details still need operational verification |
+| Password recovery | Implemented foundation | Request and confirm reset flows exist; email delivery details still need operational verification |
 | Daily operations workflow | Implemented foundation | Daily logs UI, checklist task generation, and override submission are available |
 | Reporting and storage | Implemented foundation | Summary, filtered exports, incident/override summaries, and S3-compatible storage are in place |
-| Hardening and release readiness | In progress | Automated tests and delivery docs exist, but staging verification evidence, performance measurements, and beta execution are still pending |
+| Hardening and release readiness | In progress | Automated tests exist, but performance measurements and beta execution are still pending |
 
 ---
 
@@ -197,10 +197,8 @@ The repository is no longer at the concept-only stage. The monorepo, NestJS API,
 ### Phase 5 — Hardening and Release
 - [x] Security review and authorization hardening
 - [x] Automated regression coverage for critical backend workflows
-- [ ] Staging validation with captured evidence
 - [ ] Performance optimisation based on measured bottlenecks
 - [ ] Beta testing with real business users
-- [x] Deployment preparation documentation
 - [x] User documentation
 
 ---
@@ -213,10 +211,10 @@ The repository is no longer at the concept-only stage. The monorepo, NestJS API,
 | Backend | Node.js (NestJS) |
 | Database | PostgreSQL |
 | Authentication | JWT, RBAC |
-| File Storage | S3-compatible object storage (with MinIO-compatible development setup) |
+| File Storage | Local document folder (S3-compatible storage also supported) |
 | PDF Generation | Puppeteer or WeasyPrint |
 | Containerisation | Docker, Docker Compose |
-| Production Hosting | Cloud (AWS / GCP / Azure) with automated backups |
+| Hosting | One PC (Linux first) with encrypted online backups |
 
 ---
 
@@ -246,17 +244,16 @@ The repository is no longer at the concept-only stage. The monorepo, NestJS API,
 
 5. **Phase 5 — Hardening and release**
    - Keep integration and API end-to-end tests green for critical flows
-   - Run staging validation and capture evidence for auth, reminders, storage, and exports
-   - Measure dashboard, reports, and document-transfer performance in staging
-   - Prepare beta rollout only after the release-readiness proof gates are green
+   - Measure dashboard, reports, and document-transfer performance on the local PC
+   - Prepare beta rollout only after the performance checks pass
 
 ## Immediate Next Steps
 
 1. [x] Define the first target business profile and map its required HACCP forms (`docs/product/target-sector-definition.md`)
 2. [x] Expand automated coverage from unit tests to integration and API end-to-end smoke scenarios
-3. [ ] Validate reminder timing and document storage against a real staging environment and record evidence
-4. [ ] Profile report generation, dashboard loading, and document transfer in staging and record the timings
-5. [ ] Prepare pilot data and onboard the first beta businesses only after staging and performance checks pass
+3. [ ] Validate reminder timing and document storage on the local PC and record evidence
+4. [ ] Profile report generation, dashboard loading, and document transfer on the local PC and record the timings
+5. [ ] Prepare pilot data and onboard the first beta businesses only after performance checks pass
 
 ---
 

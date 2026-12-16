@@ -1,13 +1,12 @@
 # Beta Rollout Checklist
 
 ## Objective
-Validate the MVP with a small number of food businesses before production rollout.
+Validate the MVP with a small number of food businesses before a wider rollout.
 
 ## Entry criteria
 - CI passes on every change
 - Password reset, logs, overrides, checklists, reminders, reports, and document upload work end to end
 - Core authorization rules are verified for admin, staff, and auditor access
-- Staging validation is executed with `docs/operations/staging-validation.md`
 - Performance checks are executed with `docs/operations/performance-checks.md`
 
 ## Pilot group
