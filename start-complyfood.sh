@@ -45,6 +45,15 @@ NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
 command -v pnpm >/dev/null 2>&1 || fail "pnpm is not installed. Run: npm install -g pnpm@9"
 command -v curl >/dev/null 2>&1 || fail "curl is not installed. Install it with: sudo apt install curl"
 
+# Check that the ports are free before doing any work.
+port_in_use() { (exec 3<>"/dev/tcp/127.0.0.1/$1") >/dev/null 2>&1; }
+if port_in_use 4000; then
+  fail "Port 4000 is already in use. Another program is using it. Close that program, then run this script again."
+fi
+if port_in_use 3000; then
+  fail "Port 3000 is already in use. Another program is using it. Close that program, then run this script again."
+fi
+
 # 2. Create the local settings file on first run.
 mkdir -p "$CONFIG_DIR" "$DATA_DIR" "$LOG_DIR"
 if [ ! -f "$SETTINGS_FILE" ]; then
@@ -93,10 +102,11 @@ TURBO_CACHE_DIR="${TURBO_CACHE_DIR:-$DATA_DIR/cache/turbo}"
 export TURBO_CACHE_DIR
 mkdir -p "$TURBO_CACHE_DIR"
 say "Preparing ComplyFood..."
-if ! NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL" pnpm build > "$LOG_DIR/build.log" 2>&1; then
-  tail -n 30 "$LOG_DIR/build.log"
+say "The first start can take a few minutes. Please wait."
+if ! NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL" pnpm build 2>&1 | tee "$LOG_DIR/build.log"; then
   fail "The build failed. Full log: $LOG_DIR/build.log"
 fi
+say "Build done."
 
 # 4. Start the local database if it is not reachable.
 db_reachable() {
