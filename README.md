@@ -55,45 +55,6 @@ ComplyFood is a web-based HACCP compliance platform for food businesses. It help
 | Storage | Local filesystem or S3-compatible storage |
 | Development and deployment | pnpm workspaces, Docker Compose |
 
-## Local Deployment
-
-### Requirements
-
-- Git
-- Docker Engine/Desktop with Docker Compose
-
-Run commands from the repository root. To update and start the local staging stack:
-
-```bash
-git pull
-bash scripts/staging-up.sh
-```
-
-The staging stack builds the web and API images, starts PostgreSQL, runs database migrations, and stores uploaded files in a local Docker volume. The default configuration is intended for local use; it includes development credentials and must not be exposed to the public internet.
-
-When the stack is ready:
-
-- Web app: <http://localhost:3100>
-- API: <http://localhost:4100/api/v1>
-
-Optional local deployment commands:
-
-```bash
-bash scripts/staging-up.sh --seed  # load demo data
-bash scripts/staging-down.sh       # stop the stack and preserve data
-bash scripts/staging-down.sh --volumes  # stop the stack and delete its data
-```
-
-The seed option provides demo accounts `admin@demo.com` and `staff@demo.com`, both with password `password123`. Do not use these credentials outside a local environment. To override staging defaults, create `.env.staging` in the repository root; see `infra/docker-compose.staging.yml` for the supported variables.
-
-To update and start the full local stack instead, copy `.env.example` to `.env` and set the required backend values, then run:
-
-```bash
-./scripts/update-local.sh
-```
-
-This command runs `git pull --ff-only`, then rebuilds and starts the API and web app with the production and Tailscale Compose configuration. It preserves existing data volumes. The web app is available at <http://localhost:3100> and the API at <http://localhost:4000/api/v1>.
-
 ## Development
 
 Install workspace dependencies with pnpm 9 or later and Node.js 20 or later:
@@ -128,7 +89,7 @@ packages/
   ui/        Shared UI components
 docs/        Product, architecture, user, and operations documentation
 infra/       Docker and deployment configuration
-scripts/     Local staging and database scripts
+scripts/     Local setup and database scripts
 tests/       Integration and end-to-end test documentation
 ```
 
