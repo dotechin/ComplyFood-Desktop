@@ -5,6 +5,7 @@
 
 @layer base {
   :root {
+    --font-sans: 'Inter Variable';
     --background: 150 30% 98%;
     --foreground: 160 25% 12%;
 
