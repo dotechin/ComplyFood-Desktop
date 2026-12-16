@@ -23,6 +23,9 @@ export class DocumentsService implements OnModuleDestroy {
   private extractionQueue: Promise<unknown> = Promise.resolve();
   private readonly extractions = new Map<string, Promise<unknown>>();
   private readonly storageDriver = process.env.STORAGE_DRIVER || 's3';
+  // Local disk folder for uploads when STORAGE_DRIVER=local. Defaults to the
+  // old in-repo folder so existing dev and staging setups do not change.
+  private readonly storageRoot = process.env.DOCUMENTS_DIR?.trim() || join(process.cwd(), 'storage');
   private readonly bucket = process.env.S3_BUCKET || 'complyfood';
   private bucketReadyPromise: Promise<void> | null = null;
   private readonly s3Client =
@@ -76,7 +79,7 @@ export class DocumentsService implements OnModuleDestroy {
         }),
       );
     } else {
-      const absolutePath = join(process.cwd(), 'storage', relativePath);
+      const absolutePath = join(this.storageRoot, relativePath);
       await mkdir(dirname(absolutePath), { recursive: true });
       await writeFile(absolutePath, file.buffer);
     }
@@ -143,7 +146,7 @@ export class DocumentsService implements OnModuleDestroy {
         return file;
       }
 
-      const filePath = join(process.cwd(), 'storage', doc.s3Key);
+      const filePath = join(this.storageRoot, doc.s3Key);
       if (limitSize && (await stat(filePath)).size > MAX_DOCUMENT_BYTES) {
         throw new PayloadTooLargeException('Document exceeds the 20 MB limit');
       }
@@ -226,7 +229,7 @@ export class DocumentsService implements OnModuleDestroy {
           if (this.storageDriver === 's3' && this.s3Client) {
             await this.s3Client.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: doc.s3Key }));
           } else {
-            await unlink(join(process.cwd(), 'storage', doc.s3Key));
+            await unlink(join(this.storageRoot, doc.s3Key));
           }
         } catch (error) {
           if (!this.isMissingFileError(error)) {

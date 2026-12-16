@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { join } from 'path';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -26,8 +27,10 @@ import { AuditInterceptor } from './common/interceptors/audit.interceptor';
         url: config.get<string>('DATABASE_URL'),
         autoLoadEntities: true,
         synchronize: false,
-        migrations: ['dist/database/migrations/*.js'],
-        migrationsRun: false,
+        migrations: [join(__dirname, 'database/migrations/*.js')],
+        // The local PC start script sets AUTO_MIGRATE=true so new versions
+        // update the database automatically when the API starts.
+        migrationsRun: config.get<string>('AUTO_MIGRATE') === 'true',
       }),
     }),
     ScheduleModule.forRoot(),

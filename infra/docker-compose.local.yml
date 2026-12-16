@@ -1,0 +1,25 @@
+name: complyfood-local
+
+# Local database for single-PC mode (started by ./start-complyfood.sh).
+# Bound to 127.0.0.1 only and kept in its own Docker volume so data survives restarts.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: complyfood
+      POSTGRES_USER: complyfood
+      POSTGRES_PASSWORD: complyfood_local
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - local_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U complyfood -d complyfood']
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  local_postgres_data:

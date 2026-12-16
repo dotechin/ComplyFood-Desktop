@@ -7,7 +7,28 @@ and can make encrypted online backups.
 The earlier web version is kept as a read-only archive:
 <https://github.com/dotechin/ComplyFood>
 
-Current state: step 1 of the migration plan (new repo, old code unchanged).
+Current state: step 2 of the migration plan (single-PC mode, in progress).
+
+## Run on one PC (Linux)
+
+To run ComplyFood on one PC with no cloud services:
+
+1. Install Node.js 20 or newer, pnpm 9 (`npm install -g pnpm@9`), and either Docker with Docker Compose or a local PostgreSQL server.
+2. In this folder, run:
+
+```bash
+./start-complyfood.sh
+```
+
+The first start does this for you:
+
+- Creates local settings in `~/.config/complyfood/complyfood.env` (random login secret, local database address, local document folder).
+- Starts a local PostgreSQL database in Docker if none is reachable at `DATABASE_URL`.
+- Builds the app, updates the database automatically, starts the API and web app, and opens <http://localhost:3000>.
+
+Uploaded documents stay in `~/.local/share/complyfood/documents`. Logs are in `~/.local/share/complyfood/logs`. Keep the terminal window open while you use the app; press Ctrl+C to stop it. After a `git pull`, run `./start-complyfood.sh` again to rebuild and run new database updates.
+
+To use your own PostgreSQL server instead of Docker, set `DATABASE_URL` in `~/.config/complyfood/complyfood.env`.
 
 ---
 
