@@ -53,7 +53,7 @@ ComplyFood is a web-based HACCP compliance platform for food businesses. It help
 | API | NestJS, Node.js |
 | Database | PostgreSQL |
 | Storage | Local filesystem or S3-compatible storage |
-| Development and deployment | pnpm workspaces, Docker Compose |
+| Build and tools | pnpm workspaces, Turborepo, Docker (local database) |
 
 ## Development
 
@@ -64,7 +64,7 @@ pnpm install
 pnpm dev
 ```
 
-The development services use the root `infra/docker-compose.yml` configuration; consult that file and `docs/operations/deployment.md` for the required environment and service setup.
+`pnpm dev` needs a PostgreSQL database. Set `DATABASE_URL` in `.env` (see `.env.example`). You can use the local database started by `./start-complyfood.sh`: address `127.0.0.1:5432`, user and database `complyfood`, password `complyfood_local`.
 
 Useful workspace checks:
 
@@ -88,7 +88,7 @@ packages/
   shared/    Shared types and utilities
   ui/        Shared UI components
 docs/        Product, architecture, user, and operations documentation
-infra/       Docker and deployment configuration
+infra/       Local Docker database configuration
 scripts/     Local setup and database scripts
 tests/       Integration and end-to-end test documentation
 ```
@@ -101,4 +101,4 @@ ComplyFood is a working MVP foundation. Core workflows include authentication, o
 
 The Documents feature stores organization files, supports viewing and downloading PDFs, and extracts text from supported PDFs asynchronously. Scanned/image-only PDFs do not currently receive OCR. The PDF API details and limits are implementation-specific and are maintained alongside the document service and tests rather than as a standalone README section.
 
-For operational and product details, see [`docs/`](docs/), especially [`docs/operations/deployment.md`](docs/operations/deployment.md), [`docs/operations/user-guide.md`](docs/operations/user-guide.md), and [`docs/operations/supermode-daily-checks.md`](docs/operations/supermode-daily-checks.md).
+For operational and product details, see [`docs/`](docs/), especially [`docs/operations/user-guide.md`](docs/operations/user-guide.md), and [`docs/operations/supermode-daily-checks.md`](docs/operations/supermode-daily-checks.md).
