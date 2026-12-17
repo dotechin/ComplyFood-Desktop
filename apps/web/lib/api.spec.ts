@@ -30,7 +30,7 @@ describe('api helpers', () => {
   });
 
   it('keeps apiGet backwards compatible while allowing abort signals and cache policy', async () => {
-    fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => [] });
+    fetchMock.mockResolvedValue({ ok: true, status: 200, text: async () => '[]' });
     await apiGet('/documents');
     expect(fetchMock.mock.calls[0][1]).toMatchObject({ method: 'GET', credentials: 'include' });
     expect(fetchMock.mock.calls[0][1].cache).toBeUndefined();
@@ -40,6 +40,11 @@ describe('api helpers', () => {
     expect(fetchMock.mock.calls[1][1]).toMatchObject({
       method: 'GET', signal: controller.signal, cache: 'no-store', headers: { Authorization: EXPECTED_AUTH },
     });
+  });
+
+  it('treats an empty 200 response body as null', async () => {
+    fetchMock.mockResolvedValue({ ok: true, status: 200, text: async () => '' });
+    await expect(apiGet('/simple-haccp/profile')).resolves.toBeNull();
   });
 
   it('fetches blobs with the bearer token and without HTTP caching', async () => {

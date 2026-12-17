@@ -46,7 +46,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     throw new Error(error.message || 'API request failed');
   }
   if (res.status === 204) return undefined as T;
-  return res.json();
+  // Some endpoints return an empty 200 body for a null value (for example
+  // GET /simple-haccp/profile before setup). Treat an empty body as null.
+  const text = await res.text();
+  return (text ? JSON.parse(text) : null) as T;
 }
 
 export interface ApiGetOptions {
