@@ -7,7 +7,7 @@ and can make encrypted online backups.
 The earlier web version is kept as a read-only archive:
 <https://github.com/dotechin/ComplyFood>
 
-Current state: step 2 of the migration plan (single-PC mode, in progress).
+Current state: step 2 of the migration plan is complete (single-PC mode; the offline check passed). Step 3 (encrypted Google Drive backup) is in progress. See [`docs/operations/google-drive-backup.md`](docs/operations/google-drive-backup.md). A Simple HACCP mode for small bars and caffetterias is added; see [`docs/operations/simple-haccp.md`](docs/operations/simple-haccp.md).
 
 ## Run on one PC (Linux)
 
@@ -26,7 +26,7 @@ The first start does this for you:
 - Starts a local PostgreSQL database in Docker if none is reachable at `DATABASE_URL`.
 - Builds the app, updates the database automatically, starts the API and web app, and opens <http://localhost:3000>.
 
-Uploaded documents stay in `~/.local/share/complyfood/documents`. Logs are in `~/.local/share/complyfood/logs`. Keep the terminal window open while you use the app; press Ctrl+C to stop it. After a `git pull`, run `./start-complyfood.sh` again to rebuild and run new database updates.
+Uploaded documents stay in `~/.local/share/complyfood/documents`. Logs are in `~/.local/share/complyfood/logs`. Keep the terminal window open while you use the app; press Ctrl+C to stop it. After a `git pull`, run `./start-complyfood.sh` again to rebuild and run new database updates. Encrypted backup to Google Drive is explained in [`docs/operations/google-drive-backup.md`](docs/operations/google-drive-backup.md).
 
 To use your own PostgreSQL server instead of Docker, set `DATABASE_URL` in `~/.config/complyfood/complyfood.env`.
 
@@ -38,6 +38,7 @@ ComplyFood is a web-based HACCP compliance platform for food businesses. It help
 
 ## Features
 
+- Simple HACCP mode: short self-control plan, minimal daily check and printable inspection pack for small bars and caffetterias
 - Daily logs for temperature, cleaning, receiving, and incidents
 - Server-scheduled daily checks with actual-reading confirmation and organization-scoped demo isolation
 - Reusable checklists, reminders, and automation presets

@@ -13,6 +13,7 @@ import {
 } from '@complyfood/shared';
 import { apiGet, apiPatch, apiPost } from '../../../lib/api';
 import { ActionButton, PlusIcon, RefreshIcon, SaveIcon } from '../../../components/icon-button';
+import BackupSection from './backup-section';
 
 function parseJson<T>(value: string, fallback: T): T {
   if (!value.trim()) return fallback;
@@ -209,6 +210,8 @@ export default function SettingsPage() {
         {error && <p className="mt-2 text-sm text-danger">{error}</p>}
         {message && <p className="mt-2 text-sm text-success">{message}</p>}
       </div>
+
+      <BackupSection />
 
       <div className="rounded-lg border bg-card p-6 shadow-card">
         <h2 className="mb-1 text-lg font-semibold text-foreground">Localization</h2>

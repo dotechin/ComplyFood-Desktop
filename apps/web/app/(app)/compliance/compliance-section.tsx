@@ -19,6 +19,12 @@ interface RegulationNote {
 
 const EU_REFERENCES = [
   {
+    label: 'Commission Notice 2022/C 355/01 — simplified HACCP for micro-enterprises',
+    description: 'EU guidance on flexibility: simplified procedures and deviation-only records for very small food businesses.',
+    href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML?uri=CELEX:52022XC0916(01)',
+    type: 'link' as const,
+  },
+  {
     label: 'EU food hygiene overview',
     description: 'European Commission — biological safety and food hygiene framework.',
     href: 'https://food.ec.europa.eu/food-safety/biological-safety/food-hygiene_en',
@@ -40,6 +46,7 @@ const REGULATION_NOTES: Record<string, RegulationNote> = {
     points: [
       'Regulation (EC) 852/2004 sets the general hygiene rules for all food businesses.',
       'HACCP principles (Codex Alimentarius) underpin the mandatory self-checking plan.',
+      'Commission Notice 2022/C 355/01 gives flexibility for micro-enterprises: simplified HACCP procedures and records limited to deviations are possible in low-risk, standardised businesses.',
       'National competent authorities handle registration, approval and official controls.',
     ],
   },
@@ -51,6 +58,7 @@ const REGULATION_NOTES: Record<string, RegulationNote> = {
       'La notifica (SCIA) si presenta allo Sportello Unico (SUAP) e viene trasmessa alla ASL competente.',
       'I periodi di validità e i rinnovi delle autorizzazioni sanitarie variano per regione.',
       'Il piano di autocontrollo HACCP è obbligatorio ai sensi del Reg. (CE) 852/2004.',
+      'Per le microimprese con attività standardizzate e a basso rischio, la Notice UE 2022/C 355/01 ammette procedure semplificate e la registrazione delle sole anomalie. Verificare sempre con la propria ASL (per esempio ASL Lanciano Vasto Chieti).',
       'Gli attestati di formazione degli alimentaristi (ex libretto sanitario) seguono scadenze regionali.',
     ],
     reference: {

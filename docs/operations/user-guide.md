@@ -19,6 +19,14 @@
 - Upload supporting documents
 - Use phone camera temperature capture with explicit consent and manual confirmation
 
+## Simple HACCP (small bars and caffetterias)
+- Open **Simple HACCP** in the sidebar.
+- **Setup**: business type, ASL, responsible person, pastries and small kitchen dishes, cold units with limits.
+- **Today**: tick the checks after doing them and confirm once per opening day; record any problem as a deviation.
+- **Self-control plan**: read or print the short plan, or download the PDF inspection pack with the plan, confirmations and deviations.
+- The plan follows EU Commission Notice 2022/C 355/01 flexibility. It is a template; ask your ASL before relying on exception-only records. See [Simple HACCP](simple-haccp.md).
+- The app never invents temperature readings. Enter a reading only if you really measured it.
+
 ## Daily workflow
 1. Check the dashboard for pending tasks and reminders
 2. Open **Daily Checks** to enter actual readings and confirm checks performed; unfinished checks remain pending

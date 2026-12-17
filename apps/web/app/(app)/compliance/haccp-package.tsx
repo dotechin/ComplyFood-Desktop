@@ -1,6 +1,7 @@
 const LEGAL_BASIS = [
   { ref: 'Regulation (EC) No 852/2004', text: 'General hygiene of foodstuffs; Article 5 requires permanent procedures based on HACCP principles.' },
   { ref: 'Regulation (EU) 2021/382', text: 'Amends Annex II of 852/2004: allergen management, redistribution of food and food safety culture.' },
+  { ref: 'Commission Notice 2022/C 355/01', text: 'EU guidance on flexibility: small food businesses with low-risk, standardised activities may use simplified HACCP procedures and, for very small businesses, keep records only of deviations.' },
   { ref: 'Regulation (EC) No 178/2002', text: 'General Food Law: food business operator responsibility and one-step-back / one-step-forward traceability.' },
   { ref: 'Regulation (EU) No 1169/2011', text: 'Food information to consumers, including the 14 allergens for non-prepacked food.' },
   { ref: 'Codex Alimentarius CXC 1-1969', text: 'General Principles of Food Hygiene — prerequisite programmes and the HACCP system.' },
@@ -42,6 +43,11 @@ export function HaccpPackage() {
           The records below make up the food safety management system expected by EU food hygiene law. Keep them complete, signed and available for official controls.
         </p>
       </div>
+
+      <p className="rounded-md border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
+        Small bar or caffetteria with low-risk, standardised activities? Follow the short plan and daily check in{' '}
+        <a href="/simple-haccp" className="font-medium text-primary hover:underline">Simple HACCP</a>. Check it with your ASL first.
+      </p>
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div>

@@ -16,6 +16,8 @@ import { DocumentsModule } from './modules/documents/documents.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { ManualModule } from './modules/manual/manual.module';
 import { AuditInterceptor } from './common/interceptors/audit.interceptor';
+import { BackupModule } from './modules/backup/backup.module';
+import { SimpleHaccpModule } from './modules/simple-haccp/simple-haccp.module';
 
 @Module({
   imports: [
@@ -45,6 +47,8 @@ import { AuditInterceptor } from './common/interceptors/audit.interceptor';
     DocumentsModule,
     AuditModule,
     ManualModule,
+    BackupModule,
+    SimpleHaccpModule,
   ],
   providers: [
     {

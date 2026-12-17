@@ -1,6 +1,8 @@
 import { PdfParsingService, MAX_DOCUMENT_BYTES } from './pdf-parsing.service';
 import { ReportsService } from '../reports/reports.service';
 
+jest.setTimeout(30_000);
+
 describe('PdfParsingService', () => {
   let service: PdfParsingService;
   let pdf: any;

@@ -78,10 +78,14 @@ EOF
   say "Created local settings: $SETTINGS_FILE"
 fi
 chmod 600 "$SETTINGS_FILE" 2>/dev/null || true
+chmod 700 "$CONFIG_DIR" 2>/dev/null || true
 
 set -a
 . "$SETTINGS_FILE"
 set +a
+export COMPLYFOOD_CONFIG_DIR="$CONFIG_DIR"
+export COMPLYFOOD_DATA_DIR="$DATA_DIR"
+export COMPLYFOOD_ROOT_DIR="$ROOT_DIR"
 
 # Safe defaults in case a settings file is missing a value.
 : "${DATABASE_URL:=postgres://complyfood:complyfood_local@127.0.0.1:5432/complyfood}"
@@ -140,6 +144,12 @@ if ! db_reachable; then
   fi
 fi
 db_reachable || fail "Cannot connect to the database. Check that Docker (or your PostgreSQL server) is running, then run this script again. Settings: $SETTINGS_FILE"
+
+# Finish a restore requested from the app before the API opens the database.
+if [ -f "$DATA_DIR/restore/pending/manifest.json" ]; then
+  say "Finishing the data restore..."
+  node scripts/apply-pending-restore.mjs || fail "Could not finish the restore. See the message above, then try again."
+fi
 
 # 5. Prepare the built web files, then start the API and the web app.
 rm -rf apps/web/.next/standalone/apps/web/.next/static
