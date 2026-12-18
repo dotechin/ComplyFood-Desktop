@@ -1,0 +1,80 @@
+{
+  "name": "complyfood-desktop",
+  "productName": "ComplyFood",
+  "version": "0.2.0",
+  "description": "ComplyFood desktop app for one PC: food safety records and HACCP checks.",
+  "main": "main.js",
+  "desktopName": "complyfood-desktop.desktop",
+  "private": true,
+  "author": "ComplyFood",
+  "homepage": "https://github.com/dotechin/ComplyFood-Desktop",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:deb": "electron-builder --linux deb"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "it.complyfood.desktop",
+    "productName": "ComplyFood",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "launcher.js",
+      "preload.js",
+      "loading.html",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime-stage",
+        "to": "runtime"
+      }
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "complyfood-desktop",
+      "syncDesktopName": true,
+      "category": "Office",
+      "maintainer": "ComplyFood <noreply@complyfood.local>",
+      "icon": "build/icon.png",
+      "synopsis": "Food safety records and HACCP checks on your own PC",
+      "description": "ComplyFood runs fully on one PC. It starts its own local database, API, and web app, and opens them in one window. Data stays in your home folder. Works offline."
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libpq5",
+        "libicu74",
+        "libssl3t64",
+        "libxml2",
+        "libzstd1",
+        "liblz4-1",
+        "libreadline8t64",
+        "libxslt1.1"
+      ]
+    }
+  }
+}

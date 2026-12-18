@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'" />
+    <title>ComplyFood</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f6f7f5;
+        color: #1f2933;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      main { width: min(560px, 88vw); text-align: center; }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: #2f6b4f;
+        color: #fff;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      h1 { font-size: 26px; margin: 0 0 8px; }
+      .theme { margin: 0 0 28px; color: #52606d; font-size: 15px; }
+      .spinner {
+        width: 28px;
+        height: 28px;
+        margin: 0 auto 18px;
+        border: 3px solid #d5ddd6;
+        border-top-color: #2f6b4f;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      #status { white-space: pre-wrap; font-size: 15px; line-height: 1.5; margin: 0; }
+      #status.error { color: #a61b1b; text-align: left; }
+      .hint { margin: 22px 0 0; color: #7b8794; font-size: 13px; }
+      .hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo" aria-hidden="true">C</div>
+      <h1>ComplyFood</h1>
+      <p class="theme">Food safety records and HACCP checks on your own PC</p>
+      <div id="spinner" class="spinner" aria-hidden="true"></div>
+      <p id="status" role="status">Starting ComplyFood…</p>
+      <p id="hint" class="hint">You can close this window at any time to stop ComplyFood.</p>
+    </main>
+    <script>
+      const statusEl = document.getElementById('status');
+      const spinnerEl = document.getElementById('spinner');
+      if (window.complyfood) {
+        window.complyfood.onStatus((payload) => {
+          statusEl.textContent = payload.text;
+          statusEl.classList.toggle('error', Boolean(payload.error));
+          spinnerEl.classList.toggle('hidden', Boolean(payload.error));
+        });
+      }
+    </script>
+  </body>
+</html>

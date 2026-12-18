@@ -152,6 +152,10 @@ vite.config.ts.timestamp-*
 # Local document uploads (STORAGE_DRIVER=local)
 apps/api/storage/
 
+# Desktop app build output
+desktop/runtime-stage/
+desktop/release/
+
 # Generated TypeScript output that sits next to source files
 packages/shared/src/**/*.js
 packages/shared/src/**/*.js.map

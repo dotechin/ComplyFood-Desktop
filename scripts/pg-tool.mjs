@@ -49,12 +49,27 @@ function dockerPostgresRunning() {
   return result.status === 0 && result.stdout.trim().length > 0;
 }
 
+function bundledTool(name) {
+  const binDir = process.env.COMPLYFOOD_PG_BIN?.trim();
+  if (!binDir) return null;
+  const tool = join(binDir, name);
+  return existsSync(tool) ? tool : null;
+}
+
 function buildPlan(kind) {
   const info = parseDatabaseUrl(databaseUrl);
   if (!info) return null;
   const useDocker = isLocalDockerDatabase(info) && dockerPostgresRunning();
   if (kind === 'dump') {
     const dumpArgs = ['--clean', '--if-exists', '--no-owner', '--no-privileges'];
+    const bundledDump = bundledTool('pg_dump');
+    if (bundledDump) {
+      return {
+        command: bundledDump,
+        args: ['--dbname', databaseUrl, ...dumpArgs],
+        cwd: rootDir,
+      };
+    }
     if (useDocker) {
       return {
         command: 'docker',
@@ -86,6 +101,14 @@ function buildPlan(kind) {
   }
 
   const restoreArgs = ['--single-transaction', '-v', 'ON_ERROR_STOP=1'];
+  const bundledPsql = bundledTool('psql');
+  if (bundledPsql) {
+    return {
+      command: bundledPsql,
+      args: ['--dbname', databaseUrl, ...restoreArgs],
+      cwd: rootDir,
+    };
+  }
   if (useDocker) {
     return {
       command: 'docker',

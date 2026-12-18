@@ -7,11 +7,24 @@ and can make encrypted online backups.
 The earlier web version is kept as a read-only archive:
 <https://github.com/dotechin/ComplyFood>
 
-Current state: step 2 of the migration plan is complete (single-PC mode; the offline check passed). Step 3 (encrypted Google Drive backup) is in progress. See [`docs/operations/google-drive-backup.md`](docs/operations/google-drive-backup.md). A Simple HACCP mode for small bars and caffetterias is added; see [`docs/operations/simple-haccp.md`](docs/operations/simple-haccp.md).
+Current state: step 2 of the migration plan is complete (single-PC mode; the offline check passed). Step 3 (encrypted Google Drive backup) is done; the restore was tested in a clean folder. A Simple HACCP mode for small bars and caffetterias is added; see [`docs/operations/simple-haccp.md`](docs/operations/simple-haccp.md). Step 4 (Linux desktop app) is added: see [`docs/operations/desktop-app.md`](docs/operations/desktop-app.md).
 
-## Run on one PC (Linux)
+## Desktop app (Linux Mint)
 
-To run ComplyFood on one PC with no cloud services:
+To use ComplyFood like a normal program (double-click an icon, a window opens, no terminal), build and install the `.deb` package:
+
+```bash
+./desktop/build-deb.sh
+sudo apt install ./desktop/release/complyfood-desktop_*_amd64.deb
+```
+
+The build needs Node.js, pnpm 9, and internet access. The package contains the app, PostgreSQL 16, and the desktop shell, so the user does not install Node.js, pnpm, or PostgreSQL. Data stays in `~/.local/share/complyfood`. Full steps (build, install, upgrade, uninstall, check list): [`docs/operations/desktop-app.md`](docs/operations/desktop-app.md).
+
+See [`docs/operations/google-drive-backup.md`](docs/operations/google-drive-backup.md) for backup and restore, and [`docs/operations/simple-haccp.md`](docs/operations/simple-haccp.md) for Simple HACCP.
+
+## Run on one PC (Linux, terminal start)
+
+For the desktop app, see [Desktop app (Linux Mint)](#desktop-app-linux-mint). To run ComplyFood from a terminal with no cloud services:
 
 1. Install Node.js 20 or newer, pnpm 9 (`npm install -g pnpm@9`), and either Docker with Docker Compose or a local PostgreSQL server.
 2. In this folder, run:
@@ -38,7 +51,6 @@ ComplyFood is a web-based HACCP compliance platform for food businesses. It help
 
 ## Features
 
-- Simple HACCP mode: short self-control plan, minimal daily check and printable inspection pack for small bars and caffetterias
 - Daily logs for temperature, cleaning, receiving, and incidents
 - Server-scheduled daily checks with actual-reading confirmation and organization-scoped demo isolation
 - Reusable checklists, reminders, and automation presets
