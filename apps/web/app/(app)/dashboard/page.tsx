@@ -79,12 +79,12 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Today&apos;s Tasks</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground">Today&apos;s Tasks</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           Track generated work, pending confirmations, and due reminders.
         </p>
         {error && (
-          <div className="mt-3 flex items-center gap-2 rounded-md border border-danger/20 bg-danger/5 px-3 py-2 text-sm text-danger">
+          <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" />
             </svg>
@@ -92,7 +92,7 @@ export default function DashboardPage() {
           </div>
         )}
         {message && (
-          <div className="mt-3 flex items-center gap-2 rounded-md border border-success/20 bg-success/5 px-3 py-2 text-sm text-success">
+          <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-success/20 bg-success/5 px-4 py-3 text-sm text-success">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M20 6 9 17l-5-5" />
             </svg>
@@ -133,24 +133,24 @@ export default function DashboardPage() {
       <div>
         <div className="space-y-8">
           {snapshot && snapshot.dueReminders.length > 0 && (
-            <section className="rounded-lg border border-border bg-card p-5 shadow-card">
-              <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-foreground">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-danger/10 text-danger">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <section className="rounded-3xl border border-border/70 bg-card p-6 shadow-card">
+              <h2 className="mb-5 flex items-center gap-3 text-base font-semibold text-foreground">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-danger/10 text-danger">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" />
                   </svg>
                 </span>
                 Due reminders
               </h2>
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {snapshot.dueReminders.map((reminder) => (
                   <div
                     key={reminder.id}
-                    className="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/40 p-3.5"
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-border/70 bg-muted/40 p-4"
                   >
                     <div className="min-w-0">
                       <p className="truncate font-medium text-foreground">{reminder.message}</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         <span className="capitalize">{reminder.type}</span> · {new Date(reminder.scheduledFor).toLocaleString()}
                       </p>
                     </div>
@@ -161,11 +161,11 @@ export default function DashboardPage() {
             </section>
           )}
 
-          <section className="rounded-lg border border-border bg-card shadow-card">
-            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <section className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card">
+            <div className="flex items-center justify-between border-b border-border/70 px-6 py-5">
               <h2 className="text-base font-semibold text-foreground">Pending confirmations</h2>
               {snapshot && (
-                <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
                   {snapshot.pendingLogs.length} item{snapshot.pendingLogs.length === 1 ? '' : 's'}
                 </span>
               )}
@@ -200,16 +200,16 @@ function SummaryCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-5 shadow-card transition hover:shadow-card-hover">
-      <div className="flex items-center justify-between">
+    <div className="rounded-2xl border border-border/70 bg-card p-6 shadow-card transition hover:shadow-card-hover">
+      <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
-        <span className={`flex h-8 w-8 items-center justify-center rounded-md ${toneStyles[tone]}`}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${toneStyles[tone]}`}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             {icon}
           </svg>
         </span>
       </div>
-      <p className="mt-3 text-3xl font-semibold tracking-tight text-foreground">{value}</p>
+      <p className="mt-4 text-4xl font-semibold tracking-tight text-foreground">{value}</p>
     </div>
   );
 }

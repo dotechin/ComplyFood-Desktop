@@ -18,6 +18,10 @@ jest.mock('../../../lib/api', () => ({
   apiDelete: jest.fn(),
 }));
 
+jest.mock('next/navigation', () => ({
+  usePathname: () => '/dashboard',
+  useRouter: () => ({ push: jest.fn(), refresh: jest.fn() }),
+}));
 jest.mock('../sidebar-nav', () => ({ SidebarNav: () => <aside>Sidebar</aside> }));
 jest.mock('../logout-button', () => ({ LogoutButton: () => <button>Logout</button> }));
 

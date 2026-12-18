@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { bootstrapSchema } from '@complyfood/shared';
+import { BrandMark } from '@complyfood/ui';
 import { getApiUrl, setAuthToken } from '../../../lib/api';
 
 const STEPS = [
@@ -79,15 +80,13 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="w-full max-w-xl">
-      <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-4Z" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
-        </span>
-        <span className="text-lg font-semibold tracking-tight text-foreground">ComplyFood</span>
+    <div className="w-full max-w-xl rounded-3xl border border-border/70 bg-card p-8 shadow-card-hover sm:p-10">
+      <div className="mb-8 flex items-center gap-3">
+        <BrandMark />
+        <div>
+          <p className="text-base font-semibold leading-tight tracking-tight text-foreground">ComplyFood</p>
+          <p className="text-xs text-muted-foreground">Food-safety compliance</p>
+        </div>
       </div>
 
       <div className="mb-8">

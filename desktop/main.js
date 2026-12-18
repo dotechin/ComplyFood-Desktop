@@ -2,7 +2,7 @@
 // Electron main process: one window that shows the ComplyFood web app.
 // The window is shown at once with a loading page while the app parts start.
 
-const { app, BrowserWindow, Menu, dialog, shell } = require('electron');
+const { app, BrowserWindow, Menu, dialog, shell, screen } = require('electron');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -128,11 +128,16 @@ function isAppUrl(url) {
 }
 
 function createWindow() {
+  // Use a smaller window that fits the screen, even on small laptops.
+  const area = screen.getPrimaryDisplay().workAreaSize;
+  const width = Math.min(1180, area.width - 40);
+  const height = Math.min(760, area.height - 40);
   win = new BrowserWindow({
-    width: 1280,
-    height: 860,
-    minWidth: 960,
-    minHeight: 640,
+    width,
+    height,
+    minWidth: Math.min(900, width),
+    minHeight: Math.min(560, height),
+    center: true,
     title: 'ComplyFood',
     icon: path.join(__dirname, 'build', 'icon.png'),
     show: false,

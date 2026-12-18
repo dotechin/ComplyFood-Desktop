@@ -69,6 +69,7 @@ export default function SimpleHaccpPage() {
     setPlan(null);
     setError('');
     setMessage('Simple HACCP setup saved.');
+    window.dispatchEvent(new Event('complyfood:mode-changed'));
     await loadToday();
     setTab('today');
   };
