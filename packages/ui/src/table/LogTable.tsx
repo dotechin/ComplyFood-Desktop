@@ -23,11 +23,11 @@ export function LogTable({ entries, onConfirm, onCancel }: LogTableProps) {
       <table className="min-w-full text-sm">
         <thead>
           <tr className="border-b border-border/70 text-left">
-            <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Type</th>
-            <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</th>
-            <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Submitted</th>
-            <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Date</th>
-            {showActions && <th className="px-6 py-3.5" />}
+            <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Type</th>
+            <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</th>
+            <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Submitted</th>
+            <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Date</th>
+            {showActions && <th className="px-6 py-3" />}
           </tr>
         </thead>
         <tbody className="divide-y divide-border/70">
@@ -79,7 +79,7 @@ export function LogTable({ entries, onConfirm, onCancel }: LogTableProps) {
           ))}
           {entries.length === 0 && (
             <tr>
-              <td colSpan={5} className="px-6 py-14 text-center">
+              <td colSpan={5} className="px-6 py-9 text-center">
                 <div className="flex flex-col items-center gap-2 text-muted-foreground">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

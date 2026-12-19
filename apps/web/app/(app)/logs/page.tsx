@@ -158,7 +158,7 @@ function defaultTarget(unit: string, units: TemperatureUnit[]) {
     : 'Chilled ≤ 4°C';
 }
 
-const FIELD_CLASSES = 'w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground';
+const FIELD_CLASSES = 'w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground';
 
 export default function LogsPage() {
   const [logs, setLogs] = useState<LogEntry[]>([]);
@@ -391,15 +391,32 @@ export default function LogsPage() {
     void run(() => apiDelete(`/logs/${id}`), 'Pending entry cancelled.', 'Unable to cancel log entry');
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h1 className="mb-2 text-2xl font-bold text-foreground">Daily Logs</h1>
-        {error && <p className="mt-2 text-sm text-danger">{error}</p>}
-        {message && !isTickSheet && <p className="mt-2 text-sm text-success">{message}</p>}
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground">Daily Logs</h1>
+        <p className="mt-1.5 text-sm text-muted-foreground">
+          Record and review temperature, cleaning, goods receipt, checklist and incident logs.
+        </p>
+        {error && (
+          <div role="alert" className="mt-4 flex items-center gap-2.5 rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" />
+            </svg>
+            {error}
+          </div>
+        )}
+        {message && !isTickSheet && (
+          <div role="status" className="mt-4 flex items-center gap-2.5 rounded-xl border border-success/20 bg-success/5 px-4 py-3 text-sm text-success">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            {message}
+          </div>
+        )}
       </div>
 
-      <div className="border-b border-border">
-        <nav className="-mb-px flex flex-wrap gap-1" aria-label="Log categories">
+      <div className="rounded-3xl border border-border/70 bg-card p-2 shadow-card">
+        <nav className="flex flex-wrap gap-1" aria-label="Log categories">
           {Object.values(LogType).map((type) => {
             const isActive = type === activeType;
             return (
@@ -408,10 +425,10 @@ export default function LogsPage() {
                 type="button"
                 onClick={() => selectType(type)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+                className={`rounded-2xl px-4 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'border-primary text-primary'
-                    : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'
+                    ? 'bg-accent text-accent-foreground'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 }`}
               >
                 {TYPE_LABELS[type]}
@@ -470,14 +487,16 @@ export default function LogsPage() {
       )}
 
       {activeDefs.length > 0 && (
-        <form onSubmit={createLog} className="space-y-3 rounded-lg border bg-card p-4">
-          <h2 className="text-lg font-semibold text-foreground">
-            {activeType === LogType.TEMPERATURE ? 'Record a reading' : `New ${TYPE_LABELS[activeType].toLowerCase()} entry`}
-          </h2>
-          {activeType !== LogType.TEMPERATURE && <p className="text-sm text-muted-foreground">{TYPE_STANDARDS[activeType]}</p>}
+        <form onSubmit={createLog} className="space-y-5 rounded-3xl border border-border/70 bg-card p-6 shadow-card">
+          <div>
+            <h2 className="text-xl font-semibold text-foreground">
+              {activeType === LogType.TEMPERATURE ? 'Record a reading' : `New ${TYPE_LABELS[activeType].toLowerCase()} entry`}
+            </h2>
+            {activeType !== LogType.TEMPERATURE && <p className="mt-1.5 text-sm text-muted-foreground">{TYPE_STANDARDS[activeType]}</p>}
+          </div>
 
-          <div className="flex flex-wrap items-end gap-3">
-            <div className="grid flex-1 gap-3 md:grid-cols-3">
+          <div className="flex flex-wrap items-end gap-4">
+            <div className="grid flex-1 gap-4 md:grid-cols-3">
               {activeDefs.map((def) => {
                 const fieldId = `field-${def.name}`;
                 const isFull = def.full || def.type === 'textarea';
@@ -576,7 +595,7 @@ export default function LogsPage() {
 
       {hasEntryList && (
         <>
-          <div className="grid gap-3 rounded-lg border bg-card p-4 shadow-card md:grid-cols-3">
+          <div className="grid gap-4 rounded-3xl border border-border/70 bg-card p-6 shadow-card md:grid-cols-3">
             <div>
               <label htmlFor="filterStatus" className="mb-1 block text-sm font-medium text-foreground">
                 Status
@@ -611,7 +630,7 @@ export default function LogsPage() {
           ) : (
             <div className="space-y-4">
               {logs.map((log) => (
-                <div key={log.id} className="rounded-lg border bg-card p-4 shadow-card">
+                <div key={log.id} className="rounded-2xl border border-border/70 bg-muted/40 p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h2 className="font-semibold text-foreground">{TYPE_LABELS[log.type as LogType] ?? log.type}</h2>
@@ -635,7 +654,7 @@ export default function LogsPage() {
                     </div>
                   </div>
 
-                  <dl className="mt-3 grid gap-2 rounded-md bg-muted p-3 text-sm">
+                  <dl className="mt-4 grid gap-2 rounded-xl border border-border/70 bg-card p-4 text-sm">
                     {Object.entries(log.fields ?? {}).map(([key, value]) => (
                       <div key={key} className="grid gap-1 md:grid-cols-[180px_1fr]">
                         <dt className="font-medium text-foreground">{key}</dt>
@@ -666,7 +685,7 @@ export default function LogsPage() {
               ))}
 
               {logs.length === 0 && (
-                <div className="rounded-lg border border-dashed bg-card p-8 text-center text-sm text-muted-foreground shadow-card">
+                <div className="rounded-3xl border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground shadow-card">
                   No {TYPE_LABELS[activeType].toLowerCase()} entries match the selected filters.
                 </div>
               )}

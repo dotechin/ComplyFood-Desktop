@@ -23,7 +23,7 @@ export function Sidebar({
         mobileOpen ? 'translate-x-0 shadow-card-hover' : '-translate-x-full'
       }`}
     >
-      <div className="flex items-center gap-3 px-5 pb-4 pt-5">
+      <div className="flex items-center gap-3 px-5 pb-3 pt-4">
         <BrandMark />
         <div className="min-w-0">
           <p className="truncate text-base font-semibold leading-tight tracking-tight text-foreground">ComplyFood</p>
@@ -31,13 +31,13 @@ export function Sidebar({
         </div>
       </div>
 
-      <nav aria-label="Main navigation" className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
+      <nav aria-label="Main navigation" className="flex-1 space-y-2.5 overflow-y-auto px-3 py-3">
         {groups.map((group) => (
           <div key={group.label}>
-            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+            <p className="px-3 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
               {group.label}
             </p>
-            <ul className="space-y-1">
+            <ul className="space-y-0.5">
               {group.items.map((item) => {
                 const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
                 const IconCmp = icons[item.icon];
@@ -47,7 +47,7 @@ export function Sidebar({
                       href={item.href}
                       onClick={onNavigate}
                       aria-current={active ? 'page' : undefined}
-                      className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                      className={`group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
                         active
                           ? 'bg-accent text-accent-foreground'
                           : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -64,25 +64,25 @@ export function Sidebar({
         ))}
       </nav>
 
-      <div className="border-t border-border p-4">
-        <div className="rounded-2xl bg-muted/70 p-3.5">
+      <div className="border-t border-border p-3">
+        <div className="rounded-2xl bg-muted/70 p-3">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">HACCP mode</p>
           <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
             {mode === 'simple' ? 'Simplified' : 'Full'}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
             {mode === 'simple' ? 'Set for small businesses.' : 'Set for bigger businesses.'}
           </p>
           <a
             href="/simple-haccp"
             onClick={onNavigate}
-            className="mt-2.5 inline-flex text-xs font-semibold text-primary transition hover:text-primary/80"
+            className="mt-1.5 inline-flex text-xs font-semibold text-primary transition hover:text-primary/80"
           >
             {mode === 'simple' ? 'Open plan and setup' : 'Set up simplified HACCP'}
           </a>
         </div>
-        <p className="mt-3 px-1 text-[11px] text-muted-foreground">Works offline · Data stays on this PC</p>
+        <p className="mt-2 px-1 text-[11px] text-muted-foreground">Works offline · Data stays on this PC</p>
       </div>
     </aside>
   );

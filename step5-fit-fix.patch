@@ -1,0 +1,200 @@
+diff --git a/apps/web/app/(app)/dashboard/page.tsx b/apps/web/app/(app)/dashboard/page.tsx
+index e555480..7332b19 100644
+--- a/apps/web/app/(app)/dashboard/page.tsx
++++ b/apps/web/app/(app)/dashboard/page.tsx
+@@ -77,10 +77,10 @@ export default function DashboardPage() {
+   };
+ 
+   return (
+-    <div className="space-y-8">
++    <div className="space-y-5">
+       <div>
+         <h1 className="text-3xl font-semibold tracking-tight text-foreground">Today&apos;s Tasks</h1>
+-        <p className="mt-2 text-sm text-muted-foreground">
++        <p className="mt-1.5 text-sm text-muted-foreground">
+           Track generated work, pending confirmations, and due reminders.
+         </p>
+         {error && (
+@@ -131,7 +131,7 @@ export default function DashboardPage() {
+       )}
+ 
+       <div>
+-        <div className="space-y-8">
++        <div className="space-y-4">
+           {snapshot && snapshot.dueReminders.length > 0 && (
+             <section className="rounded-3xl border border-border/70 bg-card p-6 shadow-card">
+               <h2 className="mb-5 flex items-center gap-3 text-base font-semibold text-foreground">
+@@ -162,7 +162,7 @@ export default function DashboardPage() {
+           )}
+ 
+           <section className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card">
+-            <div className="flex items-center justify-between border-b border-border/70 px-6 py-5">
++            <div className="flex items-center justify-between border-b border-border/70 px-6 py-4">
+               <h2 className="text-base font-semibold text-foreground">Pending confirmations</h2>
+               {snapshot && (
+                 <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
+@@ -200,7 +200,7 @@ function SummaryCard({
+   icon: React.ReactNode;
+ }) {
+   return (
+-    <div className="rounded-2xl border border-border/70 bg-card p-6 shadow-card transition hover:shadow-card-hover">
++    <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-card transition hover:shadow-card-hover">
+       <div className="flex items-center justify-between gap-3">
+         <p className="text-sm font-medium text-muted-foreground">{label}</p>
+         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${toneStyles[tone]}`}>
+@@ -209,7 +209,7 @@ function SummaryCard({
+           </svg>
+         </span>
+       </div>
+-      <p className="mt-4 text-4xl font-semibold tracking-tight text-foreground">{value}</p>
++      <p className="mt-3 text-3xl font-semibold tracking-tight text-foreground">{value}</p>
+     </div>
+   );
+ }
+diff --git a/apps/web/app/(app)/layout.tsx b/apps/web/app/(app)/layout.tsx
+index 8838738..910a865 100644
+--- a/apps/web/app/(app)/layout.tsx
++++ b/apps/web/app/(app)/layout.tsx
+@@ -9,7 +9,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
+       </div>
+       <div className="flex min-w-0 flex-1 flex-col overflow-hidden print:block print:overflow-visible">
+         <AppHeader />
+-        <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8 print:overflow-visible print:px-0 print:py-0">
++        <main className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 print:overflow-visible print:px-0 print:py-0">
+           <div className="mx-auto w-full max-w-6xl print:max-w-none">{children}</div>
+         </main>
+       </div>
+diff --git a/apps/web/app/globals.css b/apps/web/app/globals.css
+index 67acac6..9045642 100644
+--- a/apps/web/app/globals.css
++++ b/apps/web/app/globals.css
+@@ -57,3 +57,29 @@
+     text-rendering: optimizeLegibility;
+   }
+ }
++
++/* Slim scrollbars: no arrow buttons, no heavy track, rounded thumb. */
++::-webkit-scrollbar {
++  width: 10px;
++  height: 10px;
++}
++
++::-webkit-scrollbar-track,
++::-webkit-scrollbar-corner {
++  background: transparent;
++}
++
++::-webkit-scrollbar-thumb {
++  border: 3px solid transparent;
++  border-radius: 9999px;
++  background-clip: content-box;
++  background-color: hsl(152 12% 78%);
++}
++
++::-webkit-scrollbar-thumb:hover {
++  background-color: hsl(152 12% 64%);
++}
++
++::-webkit-scrollbar-button {
++  display: none;
++}
+diff --git a/packages/ui/src/layout/Sidebar.tsx b/packages/ui/src/layout/Sidebar.tsx
+index 3269413..a791cf9 100644
+--- a/packages/ui/src/layout/Sidebar.tsx
++++ b/packages/ui/src/layout/Sidebar.tsx
+@@ -23,7 +23,7 @@ export function Sidebar({
+         mobileOpen ? 'translate-x-0 shadow-card-hover' : '-translate-x-full'
+       }`}
+     >
+-      <div className="flex items-center gap-3 px-5 pb-4 pt-5">
++      <div className="flex items-center gap-3 px-5 pb-3 pt-4">
+         <BrandMark />
+         <div className="min-w-0">
+           <p className="truncate text-base font-semibold leading-tight tracking-tight text-foreground">ComplyFood</p>
+@@ -31,13 +31,13 @@ export function Sidebar({
+         </div>
+       </div>
+ 
+-      <nav aria-label="Main navigation" className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
++      <nav aria-label="Main navigation" className="flex-1 space-y-2.5 overflow-y-auto px-3 py-3">
+         {groups.map((group) => (
+           <div key={group.label}>
+-            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
++            <p className="px-3 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+               {group.label}
+             </p>
+-            <ul className="space-y-1">
++            <ul className="space-y-0.5">
+               {group.items.map((item) => {
+                 const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
+                 const IconCmp = icons[item.icon];
+@@ -47,7 +47,7 @@ export function Sidebar({
+                       href={item.href}
+                       onClick={onNavigate}
+                       aria-current={active ? 'page' : undefined}
+-                      className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
++                      className={`group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                         active
+                           ? 'bg-accent text-accent-foreground'
+                           : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+@@ -64,25 +64,25 @@ export function Sidebar({
+         ))}
+       </nav>
+ 
+-      <div className="border-t border-border p-4">
+-        <div className="rounded-2xl bg-muted/70 p-3.5">
++      <div className="border-t border-border p-3">
++        <div className="rounded-2xl bg-muted/70 p-3">
+           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">HACCP mode</p>
+           <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-foreground">
+             <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+             {mode === 'simple' ? 'Simplified' : 'Full'}
+           </p>
+-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
++          <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
+             {mode === 'simple' ? 'Set for small businesses.' : 'Set for bigger businesses.'}
+           </p>
+           <a
+             href="/simple-haccp"
+             onClick={onNavigate}
+-            className="mt-2.5 inline-flex text-xs font-semibold text-primary transition hover:text-primary/80"
++            className="mt-1.5 inline-flex text-xs font-semibold text-primary transition hover:text-primary/80"
+           >
+             {mode === 'simple' ? 'Open plan and setup' : 'Set up simplified HACCP'}
+           </a>
+         </div>
+-        <p className="mt-3 px-1 text-[11px] text-muted-foreground">Works offline · Data stays on this PC</p>
++        <p className="mt-2 px-1 text-[11px] text-muted-foreground">Works offline · Data stays on this PC</p>
+       </div>
+     </aside>
+   );
+diff --git a/packages/ui/src/table/LogTable.tsx b/packages/ui/src/table/LogTable.tsx
+index ae05cee..ce38604 100644
+--- a/packages/ui/src/table/LogTable.tsx
++++ b/packages/ui/src/table/LogTable.tsx
+@@ -23,11 +23,11 @@ export function LogTable({ entries, onConfirm, onCancel }: LogTableProps) {
+       <table className="min-w-full text-sm">
+         <thead>
+           <tr className="border-b border-border/70 text-left">
+-            <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Type</th>
+-            <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</th>
+-            <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Submitted</th>
+-            <th className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Date</th>
+-            {showActions && <th className="px-6 py-3.5" />}
++            <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Type</th>
++            <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</th>
++            <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Submitted</th>
++            <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Date</th>
++            {showActions && <th className="px-6 py-3" />}
+           </tr>
+         </thead>
+         <tbody className="divide-y divide-border/70">
+@@ -79,7 +79,7 @@ export function LogTable({ entries, onConfirm, onCancel }: LogTableProps) {
+           ))}
+           {entries.length === 0 && (
+             <tr>
+-              <td colSpan={5} className="px-6 py-14 text-center">
++              <td colSpan={5} className="px-6 py-9 text-center">
+                 <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

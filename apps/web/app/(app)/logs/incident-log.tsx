@@ -22,7 +22,7 @@ const COLUMNS = [
   'Status',
 ];
 
-const INPUT_CLASSES = 'w-full rounded-md border border-input bg-card px-2 py-1.5 text-sm text-foreground';
+const INPUT_CLASSES = 'w-full rounded-xl border border-input bg-card px-2.5 py-2 text-sm text-foreground';
 
 function text(value: unknown) {
   return typeof value === 'string' && value.trim() ? value : '—';
@@ -68,26 +68,26 @@ export function IncidentLog({
   };
 
   return (
-    <section aria-labelledby="incident-heading" className="space-y-3 rounded-lg border bg-card p-4 shadow-card">
+    <section aria-labelledby="incident-heading" className="space-y-4 rounded-3xl border border-border/70 bg-card p-6 shadow-card">
       <div>
-        <h2 id="incident-heading" className="text-xl font-bold text-foreground">Corrective Action &amp; Deviation Log</h2>
-        <p className="mt-1 text-sm text-foreground">
+        <h2 id="incident-heading" className="text-xl font-semibold text-foreground">Corrective Action &amp; Deviation Log</h2>
+        <p className="mt-1.5 text-sm text-muted-foreground">
           Record any deviation from a critical limit or hygiene standard, the immediate correction and how a repeat will be prevented.
         </p>
       </div>
-      <form onSubmit={submit} className="overflow-x-auto rounded-md border border-border bg-card print:overflow-visible">
+      <form onSubmit={submit} className="overflow-x-auto rounded-2xl border border-border/70 bg-card print:overflow-visible">
         <table className="w-full border-collapse text-left text-sm" aria-label="Corrective Action & Deviation Log">
           <thead>
-            <tr className="bg-primary text-primary-foreground">
+            <tr className="bg-muted/60 text-foreground">
               {COLUMNS.map((column) => (
-                <th key={column} scope="col" className="border border-primary-foreground/20 px-3 py-2 text-center font-semibold">{column}</th>
+                <th key={column} scope="col" className="border border-border/70 px-3 py-2.5 text-center font-semibold">{column}</th>
               ))}
             </tr>
           </thead>
           <tbody>
-            <tr className="bg-accent align-top text-accent-foreground print:hidden">
-              <td className="border border-border px-3 py-2 text-xs font-semibold">Recorded on save</td>
-              <td className="border border-border p-1.5">
+            <tr className="bg-accent/60 align-top text-accent-foreground print:hidden">
+              <td className="border border-border/70 px-3 py-2 text-xs font-semibold">Recorded on save</td>
+              <td className="border border-border/70 p-2">
                 <textarea
                   required
                   aria-label={INCIDENT_FIELDS.description}
@@ -97,7 +97,7 @@ export function IncidentLog({
                   className={`${INPUT_CLASSES} h-16`}
                 />
               </td>
-              <td className="border border-border p-1.5">
+              <td className="border border-border/70 p-2">
                 <textarea
                   aria-label={INCIDENT_FIELDS.correction}
                   value={correction}
@@ -106,7 +106,7 @@ export function IncidentLog({
                   className={`${INPUT_CLASSES} h-16`}
                 />
               </td>
-              <td className="border border-border p-1.5">
+              <td className="border border-border/70 p-2">
                 <select
                   aria-label={INCIDENT_FIELDS.disposition}
                   value={disposition}
@@ -118,7 +118,7 @@ export function IncidentLog({
                   ))}
                 </select>
               </td>
-              <td className="border border-border p-1.5">
+              <td className="border border-border/70 p-2">
                 <textarea
                   aria-label={INCIDENT_FIELDS.preventative}
                   value={preventative}
@@ -127,20 +127,20 @@ export function IncidentLog({
                   className={`${INPUT_CLASSES} h-16`}
                 />
               </td>
-              <td className="border border-border px-3 py-2 text-center">
+              <td className="border border-border/70 px-3 py-2 text-center">
                 <ActionButton type="submit" variant="primary" icon={<SaveIcon />} label="Add entry" busy={saving} busyLabel="Saving…" />
               </td>
             </tr>
             {entries.map((log, index) => (
-              <tr key={log.id} className={`align-top text-foreground ${index % 2 === 1 ? 'bg-accent/30' : 'bg-card'}`}>
-                <td className="whitespace-nowrap border border-border px-3 py-2 tabular-nums">
+              <tr key={log.id} className={`align-top text-foreground ${index % 2 === 1 ? 'bg-muted/25' : 'bg-card'}`}>
+                <td className="whitespace-nowrap border border-border/70 px-3 py-2.5 tabular-nums">
                   {new Date(log.occurredAt ?? log.createdAt).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
                 </td>
-                <td className="border border-border px-3 py-2 whitespace-pre-wrap">{text(log.fields?.[INCIDENT_FIELDS.description])}</td>
-                <td className="border border-border px-3 py-2 whitespace-pre-wrap">{text(log.fields?.[INCIDENT_FIELDS.correction])}</td>
-                <td className="border border-border px-3 py-2">{text(log.fields?.[INCIDENT_FIELDS.disposition])}</td>
-                <td className="border border-border px-3 py-2 whitespace-pre-wrap">{text(log.fields?.[INCIDENT_FIELDS.preventative])}</td>
-                <td className="border border-border px-3 py-2 text-center">
+                <td className="border border-border/70 px-3 py-2.5 whitespace-pre-wrap">{text(log.fields?.[INCIDENT_FIELDS.description])}</td>
+                <td className="border border-border/70 px-3 py-2.5 whitespace-pre-wrap">{text(log.fields?.[INCIDENT_FIELDS.correction])}</td>
+                <td className="border border-border/70 px-3 py-2.5">{text(log.fields?.[INCIDENT_FIELDS.disposition])}</td>
+                <td className="border border-border/70 px-3 py-2.5 whitespace-pre-wrap">{text(log.fields?.[INCIDENT_FIELDS.preventative])}</td>
+                <td className="border border-border/70 px-3 py-2.5 text-center">
                   {log.status === LogStatus.PENDING ? (
                     <div className="flex justify-center gap-1.5">
                       <ActionButton icon={<CheckIcon />} label="Confirm" onClick={() => onConfirm(log.id)} />
@@ -154,7 +154,7 @@ export function IncidentLog({
             ))}
             {entries.length === 0 && (
               <tr>
-                <td colSpan={COLUMNS.length} className="border border-border px-3 py-6 text-center text-muted-foreground">
+                <td colSpan={COLUMNS.length} className="border border-border/70 px-3 py-8 text-center text-muted-foreground">
                   No deviations recorded.
                 </td>
               </tr>

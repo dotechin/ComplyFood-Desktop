@@ -63,7 +63,7 @@ export function useOpeningDays() {
 
 export function OpeningDaysPicker({ openingDays, onToggle }: { openingDays: number[]; onToggle: (day: number) => void }) {
   return (
-    <fieldset className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 text-sm">
+    <fieldset className="flex flex-wrap items-center gap-2 border-b border-border/70 px-5 py-3 text-sm">
       <legend className="sr-only">Opening days</legend>
       <span aria-hidden="true" className="font-medium text-foreground">Opening days</span>
       {WEEKDAYS.map(({ day, short, long }) => {
@@ -76,7 +76,7 @@ export function OpeningDaysPicker({ openingDays, onToggle }: { openingDays: numb
             aria-label={long}
             title={open && openingDays.length === 1 ? 'At least one opening day is required' : long}
             onClick={() => onToggle(day)}
-            className={`h-8 min-w-11 rounded-md border px-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary ${
+            className={`h-8 min-w-11 rounded-lg border px-2 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary ${
               open ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground'
             }`}
           >

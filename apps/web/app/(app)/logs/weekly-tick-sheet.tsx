@@ -99,13 +99,13 @@ export function WeeklyTickSheet({
   let rowIndex = 0;
 
   return (
-    <section aria-labelledby={`${id}-heading`} className="space-y-3 rounded-lg border bg-card p-4 shadow-card">
+    <section aria-labelledby={`${id}-heading`} className="space-y-4 rounded-3xl border border-border/70 bg-card p-6 shadow-card">
       <div>
-        <h2 id={`${id}-heading`} className="text-xl font-bold text-foreground">{title}</h2>
-        {description && <p className="mt-1 text-sm text-foreground">{description}</p>}
+        <h2 id={`${id}-heading`} className="text-xl font-semibold text-foreground">{title}</h2>
+        {description && <p className="mt-1.5 text-sm text-muted-foreground">{description}</p>}
       </div>
-      <div role="group" aria-label={`${sheetTitle} — week ${weekLabel}`} className="overflow-hidden rounded-md border border-border bg-card">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-2 text-sm">
+      <div role="group" aria-label={`${sheetTitle} — week ${weekLabel}`} className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-5 py-3 text-sm">
           <span className="font-semibold text-foreground">{sheetTitle}</span>
           <div className="flex items-center gap-2 print:hidden">
             <ActionButton icon={<ChevronLeftIcon />} label="Previous week" onClick={() => shiftWeek(-1)} />
@@ -117,9 +117,9 @@ export function WeeklyTickSheet({
         <div className="overflow-x-auto print:overflow-visible">
           <table className="w-full border-collapse text-left text-sm" aria-label={title}>
             <thead>
-              <tr className="bg-primary text-primary-foreground">
+              <tr className="bg-muted/60 text-foreground">
                 {columns.map((column, index) => (
-                  <th key={index} scope="col" className={`border border-primary-foreground/20 px-3 py-2 text-center font-semibold ${column.className ?? ''}`}>
+                  <th key={index} scope="col" className={`border border-border/70 px-3 py-2.5 text-center font-semibold ${column.className ?? ''}`}>
                     {column.label}
                   </th>
                 ))}
@@ -128,7 +128,7 @@ export function WeeklyTickSheet({
                     key={date}
                     scope="col"
                     aria-current={date === today ? 'date' : undefined}
-                    className={`w-12 border border-primary-foreground/20 px-1 py-1.5 text-center font-semibold ${
+                    className={`w-12 border border-border/70 px-1 py-2 text-center font-semibold ${
                       isOpen ? '' : 'bg-muted text-muted-foreground'
                     } ${date === today ? 'underline decoration-2 underline-offset-4' : ''}`}
                   >
@@ -144,7 +144,7 @@ export function WeeklyTickSheet({
               <tbody key={section.title ?? sectionIndex}>
                 {section.title && (
                   <tr>
-                    <th scope="rowgroup" colSpan={totalColumns} className="border border-border bg-accent px-3 py-1.5 text-left font-semibold text-accent-foreground">
+                    <th scope="rowgroup" colSpan={totalColumns} className="border border-border/70 bg-accent/70 px-3 py-2 text-left font-semibold text-accent-foreground">
                       {section.title}
                     </th>
                   </tr>
@@ -152,10 +152,10 @@ export function WeeklyTickSheet({
                 {section.rows.map((row) => {
                   const striped = rowIndex++ % 2 === 1;
                   return (
-                    <tr key={row.key} className={striped ? 'bg-accent/30' : 'bg-card'}>
-                      <th scope="row" className="border border-border px-3 py-3 align-top font-semibold text-foreground">{row.header}</th>
+                    <tr key={row.key} className={striped ? 'bg-muted/25' : 'bg-card'}>
+                      <th scope="row" className="border border-border/70 px-3 py-3 align-top font-semibold text-foreground">{row.header}</th>
                       {row.cells.map((cell, index) => (
-                        <td key={index} className="border border-border px-3 py-3 align-top text-foreground">{cell}</td>
+                        <td key={index} className="border border-border/70 px-3 py-3 align-top text-muted-foreground">{cell}</td>
                       ))}
                       {days.map(({ date, weekday, isOpen }) => {
                         const key = `${row.key}|${date}`;
@@ -169,7 +169,7 @@ export function WeeklyTickSheet({
                             ? `${label}: done${locked ? '' : ' (pending review, click to undo)'}`
                             : `${label}: mark as done`;
                         return (
-                          <td key={date} className={`border border-border p-0 text-center align-middle ${isOpen ? '' : 'bg-muted'}`}>
+                          <td key={date} className={`border border-border/70 p-0 text-center align-middle ${isOpen ? '' : 'bg-muted/60'}`}>
                             <button
                               type="button"
                               disabled={!isOpen || future || busyKey === key || Boolean(locked)}

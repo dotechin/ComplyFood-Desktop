@@ -17,7 +17,7 @@ export { WEEKDAYS } from './opening-days';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const SELECT_CLASSES = 'h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground';
+const SELECT_CLASSES = 'h-10 rounded-xl border border-input bg-card px-3 text-sm text-foreground';
 
 type DailyReading = { temp: string; time: string; status: string };
 
@@ -117,10 +117,13 @@ export function TemperatureLog({
   }, [selected.value, year, month, daysInMonth]);
 
   return (
-    <section aria-labelledby="temperature-heading" className="space-y-3 rounded-lg border bg-card p-4 shadow-card">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="temperature-heading" className="text-xl font-bold text-foreground">Temperature Log</h2>
-        <div className="flex items-center gap-2">
+    <section aria-labelledby="temperature-heading" className="space-y-4 rounded-3xl border border-border/70 bg-card p-6 shadow-card">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 id="temperature-heading" className="text-xl font-semibold text-foreground">Temperature Log</h2>
+          <p className="mt-1 text-xs font-medium text-muted-foreground">Opening days: {WEEKDAY_SHORT.filter((_, day) => openingDays.includes(day)).join(', ') || 'none configured'}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
           <select aria-label="Temperature log" value={selected.value} onChange={(event) => onUnitChange(event.target.value)} className={SELECT_CLASSES}>
             {sortedUnits.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
@@ -132,11 +135,17 @@ export function TemperatureLog({
       <p className="text-sm text-muted-foreground">
         Server-stored readings across your organization. Enter and confirm actual readings in Daily Checks. Browser-local readings remain available for administrator review in Supermode.
       </p>
-      <p className="text-xs text-muted-foreground">Opening days: {WEEKDAY_SHORT.filter((_, day) => openingDays.includes(day)).join(', ') || 'none configured'}</p>
-      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+      {error && (
+        <div role="alert" className="flex items-center gap-2.5 rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" />
+          </svg>
+          {error}
+        </div>
+      )}
       {loading && <p role="status" className="text-sm text-muted-foreground">Loading server readings…</p>}
-      <div role="group" aria-label={`Temperature Log — ${selected.label}, ${year}`} className="overflow-hidden rounded-md border border-border bg-card">
-        <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2 text-sm">
+      <div role="group" aria-label={`Temperature Log — ${selected.label}, ${year}`} className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-5 py-3 text-sm">
           <span className="font-semibold text-foreground">Daily Temperature Monitoring Log — {selected.label}</span>
           <select aria-label="Month" value={month} onChange={(event) => setMonth(Number(event.target.value))} className={SELECT_CLASSES}>
             {MONTHS.map((name, index) => <option key={name} value={index}>{name} {year}</option>)}
@@ -145,11 +154,11 @@ export function TemperatureLog({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[32rem] border-collapse text-sm">
             <thead>
-              <tr className="bg-primary text-primary-foreground">
-                <th scope="col" className="w-24 border border-primary-foreground/20 px-2 py-2">Weekday</th>
-                <th scope="col" className="w-32 border border-primary-foreground/20 px-2 py-2">Date</th>
-                <th scope="col" className="border border-primary-foreground/20 px-2 py-2">Time</th>
-                <th scope="col" className="border border-primary-foreground/20 px-2 py-2">Temperature<br /><span className="font-normal">(Target {target})</span></th>
+              <tr className="bg-muted/60 text-foreground">
+                <th scope="col" className="w-24 border border-border/70 px-2 py-2.5 font-semibold">Weekday</th>
+                <th scope="col" className="w-32 border border-border/70 px-2 py-2.5 font-semibold">Date</th>
+                <th scope="col" className="border border-border/70 px-2 py-2.5 font-semibold">Time</th>
+                <th scope="col" className="border border-border/70 px-2 py-2.5 font-semibold">Temperature<br /><span className="font-normal">(Target {target})</span></th>
               </tr>
             </thead>
             <tbody>
@@ -157,13 +166,13 @@ export function TemperatureLog({
                 const reading = entries[day];
                 const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                 const current = date === today;
-                const rowClass = !isOpen ? 'bg-muted text-muted-foreground' : current ? 'bg-accent text-accent-foreground' : index % 2 ? 'bg-accent/30 text-foreground' : 'bg-card text-foreground';
+                const rowClass = !isOpen ? 'bg-muted/60 text-muted-foreground' : current ? 'bg-accent text-accent-foreground' : index % 2 ? 'bg-muted/20 text-foreground' : 'bg-card text-foreground';
                 return (
                   <tr key={day} aria-current={current ? 'date' : undefined} aria-disabled={!isOpen || undefined} className={rowClass}>
-                    <td className="border border-border px-2 py-2">{WEEKDAY_SHORT[weekday]}</td>
-                    <th scope="row" className="border border-border px-2 py-2 text-left tabular-nums font-normal">{`${String(day).padStart(2, '0')}/${String(month + 1).padStart(2, '0')}/${year}`}</th>
-                    <td className="border border-border px-2 py-2 tabular-nums">{isOpen ? reading?.time ?? '' : <span className="text-xs uppercase tracking-wide">Closed</span>}</td>
-                    <td className={`border border-border px-2 py-2 tabular-nums ${reading && isOutOfRange(reading.temp, selected.category) ? 'font-semibold text-danger' : ''}`}>
+                    <td className="border border-border/70 px-3 py-2">{WEEKDAY_SHORT[weekday]}</td>
+                    <th scope="row" className="border border-border/70 px-3 py-2 text-left tabular-nums font-normal">{`${String(day).padStart(2, '0')}/${String(month + 1).padStart(2, '0')}/${year}`}</th>
+                    <td className="border border-border/70 px-3 py-2 tabular-nums">{isOpen ? reading?.time ?? '' : <span className="text-xs uppercase tracking-wide">Closed</span>}</td>
+                    <td className={`border border-border/70 px-3 py-2 tabular-nums ${reading && isOutOfRange(reading.temp, selected.category) ? 'font-semibold text-danger' : ''}`}>
                       {isOpen && reading ? <>{reading.temp}°C{reading.status !== 'confirmed' && <span className="ml-2 text-xs text-warning">Pending confirmation</span>}</> : ''}
                     </td>
                   </tr>

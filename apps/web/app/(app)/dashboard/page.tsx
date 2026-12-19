@@ -77,10 +77,10 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight text-foreground">Today&apos;s Tasks</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-1.5 text-sm text-muted-foreground">
           Track generated work, pending confirmations, and due reminders.
         </p>
         {error && (
@@ -102,7 +102,7 @@ export default function DashboardPage() {
       </div>
 
       {snapshot && (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <SummaryCard
             label="Pending tasks"
             value={snapshot.pendingLogs.length}
@@ -131,7 +131,7 @@ export default function DashboardPage() {
       )}
 
       <div>
-        <div className="space-y-8">
+        <div className="space-y-4">
           {snapshot && snapshot.dueReminders.length > 0 && (
             <section className="rounded-3xl border border-border/70 bg-card p-6 shadow-card">
               <h2 className="mb-5 flex items-center gap-3 text-base font-semibold text-foreground">
@@ -162,7 +162,7 @@ export default function DashboardPage() {
           )}
 
           <section className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card">
-            <div className="flex items-center justify-between border-b border-border/70 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-border/70 px-6 py-4">
               <h2 className="text-base font-semibold text-foreground">Pending confirmations</h2>
               {snapshot && (
                 <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
@@ -200,7 +200,7 @@ function SummaryCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-border/70 bg-card p-6 shadow-card transition hover:shadow-card-hover">
+    <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-card transition hover:shadow-card-hover">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${toneStyles[tone]}`}>
@@ -209,7 +209,7 @@ function SummaryCard({
           </svg>
         </span>
       </div>
-      <p className="mt-4 text-4xl font-semibold tracking-tight text-foreground">{value}</p>
+      <p className="mt-3 text-3xl font-semibold tracking-tight text-foreground">{value}</p>
     </div>
   );
 }
